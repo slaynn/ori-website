@@ -15,6 +15,14 @@
       <h2>Données utilisées</h2>
       <p>Quand tu connectes un compte Gmail, Ori demande l’accès à tes mails (champ d’application <code>https://mail.google.com/</code>) et à ton adresse e-mail. Cet accès sert uniquement à afficher, trier, archiver, envoyer et rechercher tes mails dans l’application, en IMAP et SMTP directement avec les serveurs de Google.</p>
 
+      <h2>Recherche des serveurs IMAP et SMTP</h2>
+      <p>Quand tu ajoutes un compte « Autre (IMAP) », Ori cherche les serveurs IMAP et SMTP de ton adresse pendant que tu la tapes, comme le fait Thunderbird :</p>
+      <ul>
+        <li>il demande au domaine de ton adresse s’il publie sa configuration (<code>autoconfig.&lt;domaine&gt;</code> et <code>&lt;domaine&gt;/.well-known/autoconfig/…</code>) ; la première de ces requêtes contient ton adresse e-mail, comme le prévoit le format de Thunderbird ;</li>
+        <li>il interroge la base de fournisseurs de Mozilla (<code>autoconfig.thunderbird.net</code>), qui reçoit uniquement le domaine de ton adresse (la partie après « @ »), puis, si rien n’est trouvé, le domaine du fournisseur qui reçoit le courrier de ce domaine (d’après ses enregistrements MX). Mozilla ne reçoit jamais ton adresse complète.</li>
+      </ul>
+      <p>Ces requêtes passent en HTTPS et ne contiennent jamais ton mot de passe ; comme toute connexion, elles révèlent ton adresse IP aux serveurs contactés. Mozilla traite ces requêtes selon sa <a href="https://www.mozilla.org/privacy/thunderbird/">politique de confidentialité</a>.</p>
+
       <h2>Stockage</h2>
       <ul>
         <li>Les mails sont mis en cache dans une base locale sur ton ordinateur, lisible seulement par ton compte utilisateur.</li>
@@ -23,7 +31,7 @@
       </ul>
 
       <h2>Partage</h2>
-      <p>Ori ne transmet aucune donnée à un tiers, n’utilise ni publicité ni outil d’analyse, et n’utilise pas tes données pour entraîner des modèles d’IA.</p>
+      <p>En dehors de la recherche des serveurs décrite plus haut, Ori ne transmet aucune donnée à un tiers. Ori n’utilise ni publicité ni outil d’analyse, et n’utilise pas tes données pour entraîner des modèles d’IA.</p>
       <p>L’utilisation et le transfert, par Ori, des informations reçues des API Google respectent les <a href="https://developers.google.com/terms/api-services-user-data-policy">règles relatives aux données utilisateur des services d’API Google</a>, y compris les exigences d’utilisation limitée (Limited Use).</p>
 
       <h2>Révoquer l’accès</h2>
@@ -31,7 +39,7 @@
 
       <h2>Contact</h2>
       <p>Thomas Ledesert, via <a href="https://github.com/slaynn">github.com/slaynn</a>.</p>
-      <footer>Dernière mise à jour : 2 décembre 2026</footer>
+      <footer>Dernière mise à jour : 4 décembre 2026</footer>
     </main>
   </body>
 </html>
